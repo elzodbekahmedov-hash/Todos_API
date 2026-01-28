@@ -27,7 +27,7 @@ export function ui(todos) {
     const status = todo.status || 'active';
     statusEl.innerText = status;
 
-    //  Status ranglari
+  
     statusEl.classList.remove(
       'bg-green-200','text-green-800',
       'bg-blue-200','text-blue-800',
@@ -51,7 +51,7 @@ export function ui(todos) {
       statusEl.classList.add('bg-red-200','text-red-800');
     }
 
-    //  Edit
+ 
     clone.querySelector('.js-edit').addEventListener('click', () => {
       const modal = document.getElementById('my_modal_3');
 

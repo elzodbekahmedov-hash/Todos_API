@@ -1,10 +1,9 @@
 import { elAddForm, elToast, elToastTemplate, elSuccessTemplate } from './html.js';
 import { ui } from './ui.js';
 
-//  localStorage
+
 export let localTodos = JSON.parse(localStorage.getItem('localTodos') || '[]');
 
-// UI
 ui(localTodos);
 
 elAddForm.addEventListener('submit', (evt) => {
@@ -23,7 +22,7 @@ elAddForm.addEventListener('submit', (evt) => {
   const newTodo = { title, description, status };
   localTodos = [newTodo, ...localTodos];
 
-  // localStoraga saqlash
+
   localStorage.setItem('localTodos', JSON.stringify(localTodos));
 
   ui(localTodos);
@@ -33,15 +32,14 @@ elAddForm.addEventListener('submit', (evt) => {
   showSuccess('Muvaffaqiyatli qo‘shildi!');
 });
 
-// Toast
+
 function showToast(text) {
   const clone = elToastTemplate.content.cloneNode(true);
   clone.querySelector('span').innerText = text;
   elToast.appendChild(clone);
-  setTimeout(() => elToast.firstElementChild?.remove(), 1500);
+  setTimeout(() => elToast.firstElementChild?.remove(), 2000);
 }
 
-// Success
 function showSuccess(text) {
   const clone = elSuccessTemplate.content.cloneNode(true);
   clone.querySelector('span').innerText = text;

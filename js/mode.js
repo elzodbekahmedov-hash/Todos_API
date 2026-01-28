@@ -1,7 +1,7 @@
 const modeBtn = document.getElementById('modeBtn');
 const html = document.documentElement;
 
-// Saqlangan mode ni olish
+
 const savedMode = localStorage.getItem('theme');
 
 if (savedMode) {
@@ -9,7 +9,7 @@ if (savedMode) {
   updateText(savedMode);
 }
 
-// Tugma bosilganda
+
 modeBtn.addEventListener('click', () => {
   const current = html.getAttribute('data-theme');
 
