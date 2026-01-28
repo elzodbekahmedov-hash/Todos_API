@@ -6,43 +6,96 @@ export let localTodos = JSON.parse(localStorage.getItem('localTodos') || '[]');
 
 ui(localTodos);
 
-elAddForm.addEventListener('submit', (evt) => {
-  evt.preventDefault();
+
+
+//   const newTodo = { title, description, status };
+//   try {
+//      fetch('https://json-api.uz/api/project/game-over/animals', {
+//       method: 'POST',
+//       headers: {
+//         'Content-Type': 'application/json',
+//       },
+//       body: JSON.stringify(newTodo),
+//     });
+
+//     const data = await res.json();
+
+
+//     localTodos = [data.todo, ...localTodos];
+//     ui(localTodos);
+
+//     elAddForm.reset();
+//     document.getElementById('my_modal_3').close();
+//     showSuccess('Muvaffaqiyatli qo‘shildi!');
+
+//   } catch (err) {
+//     showToast('Xatolik yuz berdi!');
+   
+//   }
+// });
+
+  
+function add(newTodo) {
+  fetch("https://json-api.uz/api/project/muhammaddiyor-afandim/todos" ,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+    },
+    body:JSON.stringify(newTodo),
+
+})
+ .then((res) =>{return res.json();
+
+})
+.then((res) =>{
+  window.location.href = "/index.html";
+})
+  .catch(()=>{})
+.finally(() =>{});
+}
+// elAddForm.addEventListener('submit', async (evt) => {
+//   evt.preventDefault();
+//   const formData = new FormData(elAddForm);
+//   const title = formData.get('title').trim();
+//   const description = formData.get('description').trim();
+//   const status = formData.get('status');
+
+//   if (!title) {
+//     showToast('Title kiriting!');
+//     return;
+//   }
+// })
+elAddForm.addEventListener("submit", (e) =>{
+  e.preventDefault();
   const formData = new FormData(elAddForm);
-  const title = formData.get('title').trim();
-  const description = formData.get('description').trim();
-  const status = formData.get('status');
+const result = {};
+formData.forEach((value, key) =>{
+  result[key] = value;
+});
 
-  if (!title) {
-    showToast('Title kiriting!');
-    return;
-  }
-
-  // Todo qo‘shish
-  const newTodo = { title, description, status };
-  localTodos = [newTodo, ...localTodos];
-
-
-  localStorage.setItem('localTodos', JSON.stringify(localTodos));
-
-  ui(localTodos);
-
-  elAddForm.reset();
-  document.getElementById('my_modal_3').close();
-  showSuccess('Muvaffaqiyatli qo‘shildi!');
+add(result);
 });
 
 
-function showToast(text) {
-  const clone = elToastTemplate.content.cloneNode(true);
-  clone.querySelector('span').innerText = text;
-  elToast.appendChild(clone);
-  setTimeout(() => elToast.firstElementChild?.remove(), 2000);
+
+
+function showToast(message) {
+  const elToastClone = elToastTemplate.content.cloneNode(true);
+  const elToastMessage = elToastClone.querySelector('.toast-message');
+  elToastMessage.textContent = message;
+  elToast.appendChild(elToastClone);  
+
+  setTimeout(() => {
+    elToast.removeChild(elToast.firstElementChild);
+  }, 3000);
 }
 
-function showSuccess(text) {
-  const clone = elSuccessTemplate.content.cloneNode(true);
-  clone.querySelector('span').innerText = text;
-  elToast.appendChild(clone);
-  setTimeout(() => elToast.firstElementChild?.remove(), 2000);
+function showSuccess(message) {
+  const elSuccessClone = elSuccessTemplate.content.cloneNode(true);
+  const elSuccessMessage = elSuccessClone.querySelector('.toast-message');
+  elSuccessMessage.textContent = message;
+  elToast.appendChild(elSuccessClone);
+  setTimeout(() => {
+    elToast.removeChild(elToast.firstElementChild);
+  }, 3000);
 }

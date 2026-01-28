@@ -1,6 +1,7 @@
 const elTodosContainer = document.getElementById('todosContainer');
 const elCardTemplate = document.getElementById('cardTemplate');
 const elLoader = document.getElementById('loader');
+const elEntryLoader = document.getElementById('entryloader');
 const elAddForm = document.getElementById('addForm');
 
 const elToast = document.getElementById('toastContainer');
@@ -15,4 +16,5 @@ export {
   elToast,
   elToastTemplate,
   elSuccessTemplate,
+  elEntryLoader
 };

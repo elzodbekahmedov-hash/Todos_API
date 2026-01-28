@@ -1,35 +1,28 @@
-const modeBtn = document.getElementById('modeBtn');
-const html = document.documentElement;
+let elHtml = document.documentElement; 
+let elDarkBtn = document.querySelector('.dark__mode');
+let elLightBtn = document.querySelector('.light__mode');
+let savedMode = localStorage.getItem('mode');
 
-
-const savedMode = localStorage.getItem('theme');
-
-if (savedMode) {
-  html.setAttribute('data-theme', savedMode);
-  updateText(savedMode);
-}
-
-
-modeBtn.addEventListener('click', () => {
-  const current = html.getAttribute('data-theme');
-
-  if (current === 'dark') {
-    setMode('light');
-  } else {
-    setMode('dark');
-  }
+elDarkBtn.addEventListener('click', () => {
+  elHtml.setAttribute('data-theme', 'dark');
+  elDarkBtn.classList.add('hidden');
+  elLightBtn.classList.remove('hidden');
+  localStorage.setItem('mode', 'dark');
 });
 
-function setMode(theme) {
-  html.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  updateText(theme);
-}
+elLightBtn.addEventListener('click', () => {
+  elHtml.setAttribute('data-theme', 'light');
+  elLightBtn.classList.add('hidden');
+  elDarkBtn.classList.remove('hidden');
+  localStorage.setItem('mode', 'light');
+});
 
-function updateText(theme) {
-  if (theme === 'dark') {
-    modeBtn.innerText = '☀ Light';
-  } else {
-    modeBtn.innerText = '🌙 Dark';
-  }
+if (savedMode === 'dark') {
+  elHtml.setAttribute('data-theme', 'dark');
+  elDarkBtn.classList.add('hidden');
+  elLightBtn.classList.remove('hidden');
+} else {
+  elHtml.setAttribute('data-theme', 'light');
+  elLightBtn.classList.add('hidden');
+  elDarkBtn.classList.remove('hidden');
 }
