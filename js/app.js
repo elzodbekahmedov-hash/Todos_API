@@ -1,4 +1,3 @@
-import { elAddForm, elToast, elToastTemplate, elSuccessTemplate } from './html.js';
 import { loader } from './loader.js';
 import { ui } from './ui.js';
 
@@ -10,16 +9,15 @@ function stateChanger(value) {
 }
 
 loader(true);
+
 fetch('https://json-api.uz/api/project/muhammaddiyor-afandim/todos')
-  .then((res) => {
-    return res.json();
-  })
-  .then((res) => {
+  .then(res => res.json())
+  .then(res => {
     console.log(res);
     stateChanger(res.data);
   })
-  .catch((err) => {
-    console.log('Xatolik bor ' + err);
+  .catch(err => {
+    console.log('Xatolik bor:', err);
   })
   .finally(() => {
     loader(false);

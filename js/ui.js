@@ -1,4 +1,10 @@
-import { elCardTemplate, elTodosContainer, elToast, elToastTemplate, elSuccessTemplate } from './html.js';
+import {
+  elCardTemplate,
+  elTodosContainer,
+  elToast,
+  elSuccessTemplate
+} from './html.js';
+
 import { localTodos } from './add.js';
 
 export function ui(todos) {
@@ -11,27 +17,61 @@ export function ui(todos) {
 
     const clone = elCardTemplate.content.cloneNode(true);
 
-    clone.querySelector('.js-title').innerText = todo.title || 'No title';
-    clone.querySelector('.js-text').innerText = todo.description || todo.text || 'No text';
-    clone.querySelector('.js-status').innerText = todo.status || 'unknown';
+    const titleEl = clone.querySelector('.js-title');
+    const textEl = clone.querySelector('.js-text');
+    const statusEl = clone.querySelector('.js-status');
 
-    // Edit button
+    titleEl.innerText = todo.title || 'No title';
+    textEl.innerText = todo.description || todo.text || 'No description';
+
+    const status = todo.status || 'active';
+    statusEl.innerText = status;
+
+    //  Status ranglari
+    statusEl.classList.remove(
+      'bg-green-200','text-green-800',
+      'bg-blue-200','text-blue-800',
+      'bg-gray-200','text-gray-800',
+      'bg-red-200','text-red-800'
+    );
+
+    if (status === 'active') {
+      statusEl.classList.add('bg-blue-200','text-blue-800');
+    }
+
+    if (status === 'completed') {
+      statusEl.classList.add('bg-green-200','text-green-800');
+    }
+
+    if (status === 'archived') {
+      statusEl.classList.add('bg-gray-200','text-gray-800');
+    }
+
+    if (status === 'rejected') {
+      statusEl.classList.add('bg-red-200','text-red-800');
+    }
+
+    //  Edit
     clone.querySelector('.js-edit').addEventListener('click', () => {
       const modal = document.getElementById('my_modal_3');
+
       modal.querySelector('[name="title"]').value = todo.title;
-      modal.querySelector('[name="description"]').value = todo.description || todo.text || '';
-      modal.querySelector('[name="status"]').value = todo.status || 'active';
+      modal.querySelector('[name="description"]').value = todo.description || '';
+      modal.querySelector('[name="status"]').value = todo.status;
+
       modal.showModal();
 
       const editForm = modal.querySelector('#addForm');
-      editForm.onsubmit = (evt) => {
-        evt.preventDefault();
+
+      editForm.onsubmit = (e) => {
+        e.preventDefault();
+
         const formData = new FormData(editForm);
+
         todo.title = formData.get('title').trim();
         todo.description = formData.get('description').trim();
         todo.status = formData.get('status');
 
-        // localStorage saqlash
         localStorage.setItem('localTodos', JSON.stringify(localTodos));
 
         ui(localTodos);
@@ -40,11 +80,10 @@ export function ui(todos) {
       };
     });
 
-    // Delete button
+    //  Delete
     clone.querySelector('.js-delete').addEventListener('click', () => {
       localTodos.splice(index, 1);
 
-      // localStorage saqlash
       localStorage.setItem('localTodos', JSON.stringify(localTodos));
 
       ui(localTodos);
@@ -55,10 +94,14 @@ export function ui(todos) {
   });
 }
 
-// Toast funksiyasi
+//  Toast
 function showSuccess(msg) {
   const clone = elSuccessTemplate.content.cloneNode(true);
-  clone.querySelector('span').innerText = msg || 'Muvaffaqiyatli!';
+  clone.querySelector('span').innerText = msg;
   elToast.appendChild(clone);
-  setTimeout(() => elToast.firstElementChild?.remove(), 2000);
+
+  setTimeout(() => {
+    elToast.firstElementChild?.remove();
+  }, 2000);
 }
+

@@ -16,7 +16,6 @@
     "tailwindcss": "^4.1.18"
   },
   "dependencies": {
-    "express": "^5.2.1",
     "y": "^0.3.2"
   }
 }
